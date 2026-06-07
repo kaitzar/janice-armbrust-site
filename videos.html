@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videos — Janice Armbrust</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <em>A Cancer Warrior's Perspective</em>: A Practical Guide for Loved Ones to Support Young Adults Fighting Cancer
+    <a href="https://www.amazon.com/Cancer-Warriors-Perspective-Practical-Fighting/dp/B0DPCWLPW2" target="_blank">Learn More →</a>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo-link"><img src="logo-dark.png" alt="Janice Armbrust" class="nav-logo-img" /></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="book.html">Book</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="active">Features</a>
+          <ul class="dropdown-menu">
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="podcasts.html">Podcasts</a></li>
+            <li><a href="videos.html">Videos</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-title-section">
+    <h1>Videos</h1>
+  </div>
+
+  <!-- Videos List -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 960px; margin: 0 auto;">
+
+        <!-- Video 1 -->
+        <div class="media-card reveal" >
+          <div class="img-frame">
+            <img src="Videos_ABTA.png" alt="American Brain Tumor Association Webcast" loading="lazy" style="object-position: center 20%;" />
+          </div>
+          <div class="media-body">
+            <p class="section-label">Webcast</p>
+            <h3 style="color: var(--charcoal);">American Brain Tumor Association</h3>
+            <p>In this webcast hosted by the American Brain Tumor Association, Janice explores the various aspects of quality of life with Neurooncologist Dr. Akansha Sharma.</p>
+            <div class="media-links">
+              <a href="https://www.youtube.com/watch?v=Ms6yfkJt-DY" target="_blank" class="btn btn-teal">Watch the Video</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="media-card reveal" >
+          <div class="img-frame">
+            <img src="Videos_PNI.png" alt="Pacific Neuroscience Institute Webinar" loading="lazy" style="object-position: center 20%;" />
+          </div>
+          <div class="media-body">
+            <p class="section-label">Webinar</p>
+            <h3 style="color: var(--charcoal);">Pacific Neuroscience Institute</h3>
+            <p>In this webinar published by the Pacific Neuroscience Institute, Janice shares her experience with Novocure's Optune (Tumor Treating Fields) device, an FDA-approved treatment for glioblastoma.</p>
+            <div class="media-links">
+              <a href="https://youtu.be/x66m2vRkmHE?si=xROOK4jt16JTs23l" target="_blank" class="btn btn-teal">Watch the Video</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="footer-logo-link"><img src="logo-white.png" alt="Janice Armbrust" class="footer-logo-img" /></a>
+        <p class="footer-tagline">Janice Armbrust — Cancer Warrior, Author, Advocate</p>
+      </div>
+      <nav class="footer-nav">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="book.html">My Book</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav">
+        <h4>Features</h4>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="podcasts.html">Podcasts</a></li>
+          <li><a href="videos.html">Videos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© Janice Armbrust 2025. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 100); observer.unobserve(e.target); }});
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

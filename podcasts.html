@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podcasts — Janice Armbrust</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <em>A Cancer Warrior's Perspective</em>: A Practical Guide for Loved Ones to Support Young Adults Fighting Cancer
+    <a href="https://www.amazon.com/Cancer-Warriors-Perspective-Practical-Fighting/dp/B0DPCWLPW2" target="_blank">Learn More →</a>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo-link"><img src="logo-dark.png" alt="Janice Armbrust" class="nav-logo-img" /></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="book.html">Book</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="active">Features</a>
+          <ul class="dropdown-menu">
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="podcasts.html">Podcasts</a></li>
+            <li><a href="videos.html">Videos</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-title-section">
+    <h1>Podcasts</h1>
+  </div>
+
+  <!-- Podcasts List -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width: 960px; margin: 0 auto;">
+
+        <!-- Podcast 1 -->
+        <div class="media-card reveal">
+          <div class="img-frame">
+            <img src="podcast_brainy blonde.png" alt="Brainy Blonde Podcast" loading="lazy" style="object-position: center 20%;" />
+          </div>
+          <div class="media-body">
+            <p class="section-label">Episode</p>
+            <h3>Brainy Blonde Podcast</h3>
+            <p>Janice talks about her journey as a young adult cancer warrior and shares advice for fellow warriors and loved ones on Rebecca Devine's "Brainy Blonde Podcast" — a series full of hope and wisdom for everyone impacted by brain cancer.</p>
+            <p style="font-size: 0.93rem; color: var(--text-muted);">
+              Listen to the episode:
+              <a href="https://open.spotify.com/episode/3wm1kkNINwKbVpqy0JdqCq" target="_blank" class="read-link">Spotify</a>
+              &nbsp;|&nbsp;
+              <a href="https://podcasts.apple.com/us/podcast/a-rocky-start-to-adulthood-janice-armbrust-climbs/id1756389212?i=1000735624769" target="_blank" class="read-link">Apple</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center reveal" style="margin-top: 80px; padding-top: 64px; border-top: 1px solid var(--border);">
+        <p class="section-label">Have a Podcast?</p>
+        <h2 class="section-title" style="max-width: 560px; margin: 0 auto 16px;">Invite Janice to Be a Guest</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 500px; margin: 0 auto 32px; line-height: 1.8;">
+          Janice is available for podcast interviews on topics including cancer survivorship, supporting young adults with cancer, resilience, and life after diagnosis.
+        </p>
+        <a href="contact.html" class="btn btn-teal">Get in Touch</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="footer-logo-link"><img src="logo-white.png" alt="Janice Armbrust" class="footer-logo-img" /></a>
+        <p class="footer-tagline">Janice Armbrust — Cancer Warrior, Author, Advocate</p>
+      </div>
+      <nav class="footer-nav">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="book.html">My Book</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav">
+        <h4>Features</h4>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="podcasts.html">Podcasts</a></li>
+          <li><a href="videos.html">Videos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© Janice Armbrust 2025. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 100); observer.unobserve(e.target); }});
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

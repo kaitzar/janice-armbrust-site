@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Book — Janice Armbrust</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .book-page-hero {
+      background: var(--charcoal);
+      padding: 100px 0 80px;
+      color: var(--white);
+      text-align: center;
+    }
+    .book-page-hero h1 { font-size: clamp(2.2rem, 4vw, 3.8rem); font-variant: small-caps; margin-bottom: 12px; }
+    .book-page-hero p { opacity: 0.65; font-size: 0.9rem; letter-spacing: 0.08em; }
+
+    .book-detail-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .book-cover-wrap {
+      position: sticky;
+      top: calc(var(--nav-height) + 32px);
+    }
+    .book-cover-card {
+      background: var(--white);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+      padding: 24px 20px 28px;
+      text-align: center;
+    }
+    .book-cover-card img { width: 100%; display: block; }
+    .book-cover-card .book-title-small {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      margin-top: 18px;
+      line-height: 1.4;
+    }
+    .book-cover-card .book-author {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+    .buy-btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    .buy-btn-group a { width: 100%; text-align: center; font-size: 0.72rem; }
+
+    .book-detail-content h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 16px; }
+    .book-detail-content p { font-size: 0.93rem; line-height: 1.95; color: var(--text-muted); margin-bottom: 18px; }
+    .chapter-list { margin: 32px 0; }
+    .chapter-list h3 { font-size: 1.4rem; margin-bottom: 20px; }
+    .chapter-item {
+      display: flex;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+    .chapter-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--teal);
+      flex-shrink: 0;
+      min-width: 28px;
+    }
+    .chapter-name { font-size: 0.9rem; font-weight: 500; }
+
+    @media (max-width: 800px) {
+      .book-detail-grid { grid-template-columns: 1fr; }
+      .book-cover-wrap { position: static; max-width: 280px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <em>A Cancer Warrior's Perspective</em>: A Practical Guide for Loved Ones to Support Young Adults Fighting Cancer
+    <a href="https://www.amazon.com/Cancer-Warriors-Perspective-Practical-Fighting/dp/B0DPCWLPW2" target="_blank">Buy Now →</a>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo-link"><img src="logo-dark.png" alt="Janice Armbrust" class="nav-logo-img" /></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="book.html" class="active">Book</a></li>
+        <li class="nav-dropdown">
+          <a href="#">Features</a>
+          <ul class="dropdown-menu">
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="podcasts.html">Podcasts</a></li>
+            <li><a href="videos.html">Videos</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Heading -->
+  <div class="book-page-hero">
+    <h1>A Cancer Warrior's Perspective</h1>
+    <p>A Practical Guide for Loved Ones to Support Young Adults Fighting Cancer</p>
+  </div>
+
+  <!-- Book Detail -->
+  <section class="section">
+    <div class="container">
+      <div class="book-detail-grid">
+
+        <!-- Book Cover (sticky) -->
+        <div class="book-cover-wrap reveal">
+          <div class="book-cover-card">
+            <img src="images/Headshot2_B&W_Book Cover.jpg" alt="A Cancer Warrior's Perspective Book Cover" />
+            <p class="book-title-small">A Cancer Warrior's Perspective</p>
+            <p class="book-author">Janice Armbrust</p>
+            <div class="buy-btn-group">
+              <a href="https://www.amazon.com/Cancer-Warriors-Perspective-Practical-Fighting/dp/B0DPCWLPW2" target="_blank" class="btn btn-teal">Buy on Amazon</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book Content -->
+        <div class="book-detail-content reveal">
+          <p class="section-label">The Book</p>
+          <h2>How can you best support someone who is dealing with cancer?</h2>
+          <div class="divider"></div>
+
+          <p>In <em>A Cancer Warrior's Perspective</em>, I provide answers to this question drawn directly from my own experience as a young adult cancer patient. I provide useful tips, actionable suggestions, and helpful insights for supporters at the end of each chapter.</p>
+
+          <p>If you're a significant other, friend, relative, colleague, neighbor, running mate, climbing partner, or any other supporter of someone with cancer, this book is for you.</p>
+
+          <div class="pull-quote">
+            "The people in my life wanted to help — they just didn't always know how. This book is the guide I wish they'd had."
+          </div>
+
+          <p>Being diagnosed with glioblastoma (GBM) at 29 years old meant navigating a disease that most resources don't account for in young adults. Career decisions, relationships, body image, financial planning — the challenges are different when you're young, and so is the kind of support that actually helps.</p>
+
+          <p>Each chapter draws on real situations I faced and the responses — helpful and unhelpful — that shaped my experience. Written with honesty, warmth, and a healthy dose of humor, this guide will help you show up for the person you love in a way that truly matters.</p>
+
+          <div class="chapter-list">
+            <h3>What's Inside</h3>
+            <div class="chapter-item"><span class="chapter-num">1</span><span class="chapter-name">Understanding a Cancer Diagnosis</span></div>
+            <div class="chapter-item"><span class="chapter-num">2</span><span class="chapter-name">How to Show Up in the Early Days</span></div>
+            <div class="chapter-item"><span class="chapter-num">3</span><span class="chapter-name">Practical Support That Actually Helps</span></div>
+            <div class="chapter-item"><span class="chapter-num">4</span><span class="chapter-name">Navigating Relationships During Treatment</span></div>
+            <div class="chapter-item"><span class="chapter-num">5</span><span class="chapter-name">Supporting Through the Long Haul</span></div>
+            <div class="chapter-item"><span class="chapter-num">6</span><span class="chapter-name">Taking Care of Yourself as a Supporter</span></div>
+            <div class="chapter-item"><span class="chapter-num">7</span><span class="chapter-name">Hope, Resilience, and Moving Forward</span></div>
+          </div>
+
+          <div style="margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="https://www.amazon.com/Cancer-Warriors-Perspective-Practical-Fighting/dp/B0DPCWLPW2" target="_blank" class="btn btn-teal">Buy on Amazon</a>
+            <a href="contact.html" class="btn btn-outline-teal">Book Janice to Speak</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="footer-logo-link"><img src="logo-white.png" alt="Janice Armbrust" class="footer-logo-img" /></a>
+        <p class="footer-tagline">Janice Armbrust — Cancer Warrior, Author, Advocate</p>
+      </div>
+      <nav class="footer-nav">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="book.html">My Book</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav">
+        <h4>Features</h4>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="podcasts.html">Podcasts</a></li>
+          <li><a href="videos.html">Videos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© Janice Armbrust 2025. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }});
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

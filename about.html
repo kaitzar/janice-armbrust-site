@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Janice Armbrust</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <em>A Cancer Warrior's Perspective</em>: A Practical Guide for Loved Ones to Support Young Adults Fighting Cancer
+    <a href="https://www.amazon.com/Cancer-Warriors-Perspective-Practical-Fighting/dp/B0DPCWLPW2" target="_blank">Learn More →</a>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo-link"><img src="logo-dark.png" alt="Janice Armbrust" class="nav-logo-img" /></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="book.html">Book</a></li>
+        <li class="nav-dropdown">
+          <a href="#">Features</a>
+          <ul class="dropdown-menu">
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="podcasts.html">Podcasts</a></li>
+            <li><a href="videos.html">Videos</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cancer Warrior section -->
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div class="img-frame img-tall reveal">
+          <img src="images/Climbing.jpg" alt="Janice rock climbing" loading="lazy" style="object-position: center 8%;" />
+        </div>
+        <div class="intro-text reveal">
+          <p class="section-label">My Story</p>
+          <h2>A Cancer Warrior</h2>
+          <div class="divider"></div>
+          <p>When I was diagnosed with brain cancer at 29, my world changed overnight—but so did the world of everyone who loved me.</p>
+          <p>Friends, family, coworkers: they wanted to help, but didn't always know how. Part of the problem is that there just aren't enough resources that address the specific issues relevant to a young adult with cancer.</p>
+          <p>I quickly realized that this lack of resources wasn't just challenging for me, but for the people who wanted to support me, too. My community has played a vital role in my journey, and it's what inspired me to write <em><a href="book.html" style="color: var(--teal); text-decoration: underline; text-underline-offset: 3px;">A Cancer Warrior's Perspective</a></em>. Now, I help others learn how to show up and truly support the young adults in their lives who are facing cancer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- One Step at a Time -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="two-col reverse">
+        <div class="img-frame reveal" style="aspect-ratio: 4/3; border-radius: 2px;">
+          <img src="images/J&J Beach_Landscape1.jpg" alt="Janice and Jeff at the beach" loading="lazy" />
+        </div>
+        <div class="intro-text reveal">
+          <p class="section-label">My Mantra</p>
+          <h2>One Step at a Time</h2>
+          <div class="divider"></div>
+          <p>As an avid rock climber and hiker, my mantra outdoors has always been: slow and steady, one step after the next. You have to focus on the next step and take it a day at a time, otherwise you might forget to appreciate the beautiful views right in front of you. Needless to say, I have found myself applying this mantra to so much more than only the outdoors.</p>
+          <p>Since my diagnosis I married Jeff, the love of my life and moved from New York to California so that we could be closer to the outdoors. I started working on new sustainability-focused projects at work, and we made tons of new friends in Los Angeles. Jeff and I adopted our first dog, Pemi (who is in training to become the world's best crag dog).</p>
+          <a href="articles.html" class="btn btn-outline-teal" style="margin-top: 8px;">Read My Featured Articles</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="footer-logo-link"><img src="logo-white.png" alt="Janice Armbrust" class="footer-logo-img" /></a>
+        <p class="footer-tagline">Janice Armbrust — Cancer Warrior, Author, Advocate</p>
+      </div>
+      <nav class="footer-nav">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="book.html">My Book</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav">
+        <h4>Features</h4>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="podcasts.html">Podcasts</a></li>
+          <li><a href="videos.html">Videos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© Janice Armbrust 2025. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }});
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
