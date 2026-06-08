@@ -160,7 +160,7 @@
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>© Janice Armbrust 2025. All Rights Reserved.</p>
+      <p>© Janice Armbrust <span id="copy-year"></span>. All Rights Reserved.</p>
       <div class="footer-bottom-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; Conditions</a>
@@ -185,6 +185,7 @@
       dropdownMenu.addEventListener('mouseenter', () => clearTimeout(closeTimer));
       dropdownMenu.addEventListener('mouseleave', () => { closeTimer = setTimeout(() => dropdown.classList.remove('open'), 150); });
     }
+      const y = document.getElementById('copy-year'); if(y) y.textContent = new Date().getFullYear();
   </script>
 
 </body>

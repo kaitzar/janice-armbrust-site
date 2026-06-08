@@ -173,7 +173,7 @@
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>© Janice Armbrust 2025. All Rights Reserved.</p>
+      <p>© Janice Armbrust <span id="copy-year"></span>. All Rights Reserved.</p>
       <div class="footer-bottom-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; Conditions</a>
@@ -224,6 +224,7 @@
 
     // Hero reveal immediately
     document.getElementById('hero-content').classList.add('visible');
+      const y = document.getElementById('copy-year'); if(y) y.textContent = new Date().getFullYear();
   </script>
 
 </body>
