@@ -124,7 +124,8 @@ h1, h2, h3, h4, h5 {
   min-width: 160px;
   padding: 12px 0 8px;
 }
-.nav-dropdown:hover .dropdown-menu { display: block; }
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown.open .dropdown-menu { display: block; }
 .dropdown-menu li a {
   display: block;
   padding: 10px 20px;

@@ -182,6 +182,17 @@
     const toggle = document.getElementById('nav-toggle');
     const navLinks = document.getElementById('nav-links');
     toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Dropdown: use JS with close-delay so cursor can travel to menu items
+    const dropdown = document.querySelector('.nav-dropdown');
+    const dropdownMenu = dropdown && dropdown.querySelector('.dropdown-menu');
+    let closeTimer;
+    if (dropdown) {
+      dropdown.addEventListener('mouseenter', () => { clearTimeout(closeTimer); dropdown.classList.add('open'); });
+      dropdown.addEventListener('mouseleave', () => { closeTimer = setTimeout(() => dropdown.classList.remove('open'), 150); });
+      dropdownMenu.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+      dropdownMenu.addEventListener('mouseleave', () => { closeTimer = setTimeout(() => dropdown.classList.remove('open'), 150); });
+    }
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }});
