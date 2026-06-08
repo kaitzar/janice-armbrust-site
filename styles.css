@@ -115,14 +115,14 @@ h1, h2, h3, h4, h5 {
 .dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 12px);
+  top: 100%;
   left: -16px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 4px;
   box-shadow: 0 8px 32px rgba(0,0,0,0.1);
   min-width: 160px;
-  padding: 8px 0;
+  padding: 12px 0 8px;
 }
 .nav-dropdown:hover .dropdown-menu { display: block; }
 .dropdown-menu li a {
